@@ -174,6 +174,7 @@ def api_flow():
 # MAIN PROGRAM
 # =========================
 
+
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(
@@ -197,5 +198,7 @@ if __name__ == "__main__":
 
     elif args.flow == "evaluate":
         evaluate_flow()
-elif args.flow == "api":
-    api_flow()
+
+    elif args.flow == "api":
+        api_flow()
+

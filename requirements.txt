@@ -12,3 +12,4 @@ bandit
 pytest
 fastapi
 uvicorn
+mlflow
