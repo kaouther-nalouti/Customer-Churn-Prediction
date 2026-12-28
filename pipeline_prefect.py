@@ -81,7 +81,27 @@ def prediction_task(model, X_test):
     print("Example prediction:", result)
     return result
 
+@task(name="Start FastAPI")
+def start_api_task():
+    """Start the FastAPI application using Uvicorn."""
 
+    print("Starting FastAPI server...")
+
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "app:app",
+            "--reload",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+        ],
+        cwd=BASE_DIR,
+        check=True,
+    )
 # =========================
 # PREFECT FLOWS
 # =========================
@@ -145,7 +165,11 @@ def evaluate_flow():
 
     return accuracy
 
+@flow(name="api", log_prints=True)
+def api_flow():
+    """Launch the FastAPI prediction service."""
 
+    start_api_task()
 # =========================
 # MAIN PROGRAM
 # =========================
@@ -159,7 +183,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--flow",
         required=True,
-        choices=["all", "train", "entrainement", "evaluate"],
+        choices=["all", "train", "entrainement", "evaluate", "api"],
         help="Choose which Prefect flow to execute.",
     )
 
@@ -173,3 +197,5 @@ if __name__ == "__main__":
 
     elif args.flow == "evaluate":
         evaluate_flow()
+elif args.flow == "api":
+    api_flow()
